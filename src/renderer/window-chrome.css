@@ -1,0 +1,47 @@
+/* Keep native macOS controls above the brand, with a continuous drag strip. */
+.app-shell {
+  position: relative;
+}
+
+.window-drag-strip {
+  display: none;
+}
+
+.app-shell[data-platform='darwin'] .window-drag-strip {
+  display: block;
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 28px;
+  z-index: 10;
+  -webkit-app-region: drag;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.app-shell[data-platform='darwin'] .sidebar {
+  padding-top: 42px;
+}
+
+.app-shell[data-platform='darwin'] .topbar {
+  height: 82px;
+  padding-top: 28px;
+}
+
+.topbar,
+.brand {
+  -webkit-app-region: drag;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* Controls must remain clickable inside the draggable headers. */
+:is(.topbar, .brand) :is(button, a, input, select, textarea, [role='button']) {
+  -webkit-app-region: no-drag;
+}
+
+/* A dialog covering the header must receive clicks instead of dragging. */
+.app-shell:has(.modal-scrim) :is(.topbar, .brand, .window-drag-strip) {
+  -webkit-app-region: no-drag;
+}

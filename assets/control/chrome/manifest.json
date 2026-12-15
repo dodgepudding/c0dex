@@ -1,0 +1,11 @@
+{
+  "manifest_version": 3,
+  "name": "C0dex Browser Control",
+  "version": "0.1.0",
+  "description": "Connect Google Chrome to your local C0dex desktop client.",
+  "permissions": ["tabs", "storage", "scripting", "debugger"],
+  "host_permissions": ["http://*/*", "https://*/*"],
+  "background": { "service_worker": "background.js" },
+  "action": { "default_popup": "popup.html" },
+  "content_security_policy": { "extension_pages": "script-src 'self'; object-src 'self'; connect-src ws://127.0.0.1:*" }
+}

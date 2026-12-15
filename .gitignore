@@ -1,0 +1,24 @@
+node_modules/
+dist/
+dist-electron/
+release/
+build/
+.DS_Store
+*.log
+
+# Local configuration, credentials and signing keys
+.env
+.env.*
+!.env.example
+.c0dex/
+/state.json
+/state.json.tmp
+provider-*.enc
+provider-*.enc.tmp
+*.key
+*.pem
+*.p12
+*.pfx
+*.mobileprovision
+C0dex-diagnostics-*.json
+c0dex-diagnostics.log.*

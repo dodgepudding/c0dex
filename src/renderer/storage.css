@@ -1,0 +1,9 @@
+.storage-path { display: flex; align-items: center; gap: 8px; margin-top: 6px; }
+.storage-path input { flex: 1; min-width: 0; margin: 0; }
+.storage-path button { align-self: stretch; }
+.storage-default { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 10px; }
+.storage-default span { font-size: 11px; color: var(--color-muted); overflow-wrap: anywhere; }
+.storage-copy { display: flex; align-items: flex-start; gap: 8px; font-size: 12px; line-height: 1.6; color: var(--color-secondary); margin-top: 20px; cursor: pointer; }
+.storage-copy input { margin: 3px 0 0; accent-color: var(--color-accent); }
+.storage-settings p.storage-error { color: var(--color-danger); }
+.storage-settings p.storage-success { color: var(--color-success); }

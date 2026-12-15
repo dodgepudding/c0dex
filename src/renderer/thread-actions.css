@@ -1,0 +1,7 @@
+.thread-row .thread-title { flex: 1; min-width: 0; text-align: left; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.thread-row.unread .thread-title { font-weight: 700; color: var(--color-text); }
+.thread-row.unread .thread-dot { background: var(--color-accentText); box-shadow: 0 0 0 2px var(--color-accentSoft); }
+.thread-row .thread-pin { flex: none; color: var(--color-accentText); }
+.thread-row .thread-running { flex: none; color: var(--color-accentText); }
+.thread-action-dialog .thread-delete-confirm { background: var(--color-danger); color: var(--color-surface); }
+.chat-notice { background: var(--color-surface); border-color: var(--color-borderStrong); color: var(--color-text); z-index: 45; }

@@ -1,0 +1,97 @@
+{
+  "name": "c0dex",
+  "version": "0.1.19",
+  "description": "An independent cross-platform Codex desktop client",
+  "author": "C0dex contributors",
+  "license": "GPL-3.0-only",
+  "type": "module",
+  "main": "dist-electron/main/index.js",
+  "scripts": {
+    "dev": "concurrently -k \"vite --host 127.0.0.1\" \"wait-on http://127.0.0.1:5173 && electron .\"",
+    "build": "tsc --noEmit && vite build && node scripts/build-main.mjs",
+    "icons": "node scripts/create-icons.mjs",
+    "start": "electron .",
+    "test": "node --test tests/*.test.mjs",
+    "pack:mac": "npm run build && electron-builder --mac dmg zip",
+    "pack:win": "npm run build && electron-builder --win nsis --x64"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.29.0",
+    "@openai/codex": "0.159.2",
+    "@xterm/addon-fit": "^0.10.0",
+    "@xterm/xterm": "^5.5.0",
+    "croner": "^9.1.0",
+    "koffi": "^3.3.2",
+    "lucide-react": "^0.468.0",
+    "officeparser": "8.1.0",
+    "react": "^19.1.1",
+    "react-dom": "^19.1.1",
+    "react-markdown": "^10.1.0",
+    "remark-gfm": "^4.0.1",
+    "ws": "^8.21.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.18.0",
+    "@types/react": "^19.1.10",
+    "@types/react-dom": "^19.1.7",
+    "@types/ws": "^8.18.1",
+    "@vitejs/plugin-react": "^4.7.0",
+    "concurrently": "^9.2.1",
+    "electron": "^44.5.1",
+    "electron-builder": "^26.15.3",
+    "esbuild": "^0.25.9",
+    "sharp": "^0.35.5",
+    "typescript": "^5.9.2",
+    "vite": "^6.3.5",
+    "wait-on": "^8.0.4"
+  },
+  "build": {
+    "appId": "dev.c0dex.desktop",
+    "productName": "C0dex",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "dist-electron/**/*",
+      "package.json",
+      "assets/**/*"
+    ],
+    "extraResources": [
+      {
+        "from": "LICENSE",
+        "to": "C0dex-LICENSE.txt"
+      },
+      {
+        "from": "build/control",
+        "to": "control"
+      },
+      {
+        "from": "build/codex",
+        "to": "codex"
+      }
+    ],
+    "asar": true,
+    "mac": {
+      "category": "public.app-category.developer-tools",
+      "icon": "assets/icon.icns",
+      "extendInfo": {
+        "NSMicrophoneUsageDescription": "C0dex uses the microphone for voice conversations."
+      },
+      "target": [
+        "dmg",
+        "zip"
+      ]
+    },
+    "win": {
+      "icon": "assets/icon.ico",
+      "target": [
+        "nsis"
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    }
+  }
+}

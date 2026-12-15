@@ -1,0 +1,10 @@
+.voice-service-card .field-label select { display:block; width:100%; margin-top:6px; font-size:11px; }
+.voice-live-transcript { display:flex; align-items:flex-start; gap:7px; padding:4px 15px 10px; color:var(--color-accentText); font-size:12px; line-height:1.6; }
+.voice-live-transcript svg { margin-top:3px; flex:none; }
+.voice-conversation-status { display:flex; align-items:center; gap:8px; padding:0 15px 10px; font-size:12px; color:var(--color-muted); }
+.voice-indicator { width:7px; height:7px; border-radius:50%; background:currentColor; flex:none; }
+.voice-listening { color:var(--color-accentText); }
+.voice-listening .voice-indicator { animation:voice-listen-pulse 1.6s ease-in-out infinite; }
+.voice-finish { margin-left:auto; border:0; background:transparent; color:var(--color-accentText); cursor:pointer; font-size:11px; padding:2px 4px; }
+@keyframes voice-listen-pulse { 50% { opacity:.35; } }
+@media (prefers-reduced-motion:reduce) { .voice-listening .voice-indicator { animation:none; } }
