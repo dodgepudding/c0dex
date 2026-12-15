@@ -42,6 +42,7 @@ test('pinned Codex core starts a thread with the configured custom provider', { 
     '-c', 'model_providers.c0dex_custom.env_key="C0DEX_PROVIDER_API_KEY"',
     '-c', 'model="c0dex-test-model"',
   ], { env: { ...process.env, CODEX_HOME: path.join(temp, 'codex-home'), C0DEX_PROVIDER_API_KEY: 'test-secret-key' }, stdio: ['pipe', 'pipe', 'pipe'], windowsHide: true });
+  const closed = new Promise(resolve => child.once('close', resolve));
   const pending = new Map();
   const notifications = [];
   let sequence = 0;
@@ -95,9 +96,11 @@ test('pinned Codex core starts a thread with the configured custom provider', { 
     error.message += `\nCodex stderr: ${stderr}`;
     throw error;
   } finally {
-    child.kill();
-    if (child.exitCode === null) await new Promise(resolve => child.once('exit', resolve));
+    // Let the server flush and release its SQLite handles before removing the Windows test home.
+    const killTimer = setTimeout(() => child.kill(), 3000);
+    child.stdin.end();
+    try { await closed; } finally { clearTimeout(killTimer); }
     await new Promise(resolve => server.close(resolve));
-    fs.rmSync(temp, { recursive: true, force: true, maxRetries: 10, retryDelay: 100 });
+    await fs.promises.rm(temp, { recursive: true, force: true, maxRetries: 10, retryDelay: 100 });
   }
 });
