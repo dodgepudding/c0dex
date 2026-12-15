@@ -21,13 +21,13 @@ jobs:
       matrix:
         include:
           - runner: macos-26
-            package: pack:mac
+            targets: --mac dmg
             name: mac-arm64
           - runner: macos-15-intel
-            package: pack:mac
+            targets: --mac dmg
             name: mac-x64
           - runner: windows-2025
-            package: pack:win
+            targets: --win nsis --x64
             name: windows-x64
     runs-on: ${{ matrix.runner }}
     env:
@@ -43,7 +43,7 @@ jobs:
       - run: npm ci
       - run: npm run build
       - run: npm test
-      - run: npm run ${{ matrix.package }} -- --publish never
+      - run: npm exec --no -- electron-builder ${{ matrix.targets }} --publish never
       - run: node scripts/check-installer.mjs ${{ matrix.name }}
       - uses: actions/upload-artifact@v4
         with:

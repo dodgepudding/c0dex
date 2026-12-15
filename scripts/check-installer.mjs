@@ -24,7 +24,8 @@ const resources = path.join(app, mac ? 'Resources' : 'resources');
 function checkBinary(file) {
   if (mac) {
     // A universal Mach-O is valid if it contains the requested slice.
-    execFileSync('lipo', ['-verify_arch', arch === 'arm64' ? 'arm64' : 'x86_64', file]);
+    const slices = execFileSync('lipo', ['-archs', file], { encoding: 'utf8' }).trim().split(/\s+/);
+    assert(slices.includes(arch === 'arm64' ? 'arm64' : 'x86_64'), `${file} contains ${slices.join(', ')}`);
   } else {
     // Check the actual installed executable, not the 32-bit NSIS bootstrapper.
     const fd = fs.openSync(file, 'r');
