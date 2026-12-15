@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import http from 'node:http';
+import { DatabaseSync } from 'node:sqlite';
 import { build } from 'esbuild';
 
 async function load(entry) {
@@ -53,6 +54,34 @@ test('occupied targets, files, relative paths and nested migration do not overwr
     assert.deepEqual(fs.readdirSync(fresh),[]);
     assert.equal(fs.readFileSync(path.join(source,'history'),'utf8'),'original');
   } finally { fs.rmSync(root,{recursive:true,force:true}); }
+});
+
+test('migration relocates namespaced rollout paths and leaves external paths and source data intact', () => {
+  const root = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'c0dex-rollouts-')));
+  try {
+    const source = path.join(root, 'original');
+    const target = path.join(root, 'new home');
+    const file = path.join('sessions', 'sample.jsonl');
+    const original = path.toNamespacedPath(path.join(source, file));
+    const external = path.toNamespacedPath(path.join(root, 'other.jsonl'));
+    fs.mkdirSync(path.dirname(original), { recursive: true });
+    fs.writeFileSync(original, 'original data');
+    fs.writeFileSync(external, 'external data');
+    const db = new DatabaseSync(path.join(source, 'state_5.sqlite'));
+    try {
+      db.exec('CREATE TABLE threads (rollout_path TEXT)');
+      db.prepare('INSERT INTO threads VALUES (?), (?)').run(original, external);
+    } finally { db.close(); }
+    prepareHomeChange(source, target, true);
+    for (const [directory, expected] of [[target, path.join(normalizeRuntimeHome(target), file)], [source, original]]) {
+      const copy = new DatabaseSync(path.join(directory, 'state_5.sqlite'), { readOnly: true });
+      try {
+        const paths = copy.prepare('SELECT rollout_path FROM threads ORDER BY rowid').all().map(row => row.rollout_path);
+        assert.deepEqual(paths, [expected, external]);
+        assert.equal(fs.readFileSync(paths[0], 'utf8'), 'original data');
+      } finally { copy.close(); }
+    }
+  } finally { fs.rmSync(root, { recursive: true, force: true }); }
 });
 
 test('real core restores a migrated conversation without the original folder', {timeout:30000}, async () => {

@@ -2,9 +2,12 @@ import { build } from 'esbuild';
 import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
+import { prepareKoffiRuntime, prepareCanvasRuntime } from './native-runtime.mjs';
 
 const platform = process.platform;
 const arch = process.arch;
+prepareKoffiRuntime();
+prepareCanvasRuntime();
 fs.rmSync('build/control', { recursive: true, force: true });
 fs.cpSync('assets/control', 'build/control', { recursive: true });
 fs.mkdirSync('build/control/licenses', { recursive: true });

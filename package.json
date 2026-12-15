@@ -69,6 +69,14 @@
       {
         "from": "build/codex",
         "to": "codex"
+      },
+      {
+        "from": "build/koffi",
+        "to": "koffi"
+      },
+      {
+        "from": "build/native-node-modules",
+        "to": "node_modules"
       }
     ],
     "asar": true,

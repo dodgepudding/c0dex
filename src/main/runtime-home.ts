@@ -20,7 +20,9 @@ export function normalizeRuntimeHome(value: unknown, userHome = os.homedir()): s
   const tail: string[] = [];
   let parent = normalized;
   while (!fs.existsSync(parent)) { tail.unshift(path.basename(parent)); parent = path.dirname(parent); }
-  return path.join(fs.realpathSync(parent), ...tail);
+  // On Windows, resolve 8.3 aliases to the same long path used by the core.
+  const canonical = process.platform === 'win32' ? fs.realpathSync.native(parent) : fs.realpathSync(parent);
+  return path.join(canonical, ...tail);
 }
 
 function hasData(directory: string): boolean {
@@ -87,7 +89,8 @@ function relocateRolloutIndexes(stage: string, source: string, target: string): 
         const update = db.prepare(`UPDATE ${table} SET rollout_path = ? WHERE rollout_path = ?`);
         for (const row of db.prepare(`SELECT DISTINCT rollout_path FROM ${table}`).all()) {
           if (typeof row.rollout_path !== 'string' || !path.isAbsolute(row.rollout_path)) continue;
-          const relative = path.relative(source, normalizeRuntimeHome(row.rollout_path));
+          // Windows indexes can store extended paths even when the selected home uses a drive letter.
+          const relative = path.relative(path.toNamespacedPath(source), path.toNamespacedPath(normalizeRuntimeHome(row.rollout_path)));
           if (!relative || relative === '..' || relative.startsWith(`..${path.sep}`) || path.isAbsolute(relative)) continue;
           update.run(path.join(target, relative), row.rollout_path);
         }
