@@ -1,6 +1,27 @@
-# C0dex
+<h1 align="center">C0dex</h1>
 
-C0dex 是独立的开源桌面开发客户端，面向 macOS 和 Windows。它在本机运行固定版本的 [Codex 开源核心](https://github.com/openai/codex)，通过 app-server 处理对话、命令、审批与扩展。C0dex 不是 OpenAI 官方应用，也不提供官方账号登录。
+<p align="center">
+  <strong>一个人，一支 AI 乐队。</strong><br>
+  面向 macOS 和 Windows 的开源 AI 桌面客户端<br>
+  <a href="https://dodgepudding.github.io/c0dex/">https://dodgepudding.github.io/c0dex/</a>
+</p>
+
+<p align="center">
+  <a href="https://dodgepudding.github.io/c0dex/">
+    <img src="docs/assets/maestro.webp" width="660" alt="访问 C0dex 项目主页。金色音符与青绿色光带环绕一架黑色三角钢琴。">
+  </a>
+</p>
+
+<p align="center">
+  <a href="https://dodgepudding.github.io/c0dex/#watch/promo">观看宣传片</a> ·
+  <a href="https://dodgepudding.github.io/c0dex/#watch/tutorial">多会话协作教程</a> ·
+  <a href="https://dodgepudding.github.io/c0dex/#watch/concert">欣赏钢琴协奏曲《晨光》</a> ·
+  <a href="https://dodgepudding.github.io/c0dex/conductor.html">互动指挥台</a>
+</p>
+
+《晨光》演示了多个 AI 会话如何协作。一个会话担任总指挥，另外五个会话各写一个声部。打开互动指挥台，点击「长笛」听独奏，再点一次回到合奏。
+
+C0dex 是独立开发的桌面客户端，在本机运行固定版本的 [Codex 开源核心](https://github.com/openai/codex)，通过 app-server 处理对话、命令、审批与扩展。C0dex 不是 OpenAI 官方应用，也不提供官方账号登录。
 
 ## 模型服务
 
