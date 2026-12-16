@@ -11,7 +11,10 @@
   const github = $('meta[name="repository"]').content || (match &&
     'https://github.com/' + match[1] + '/' + (project && !project.endsWith('.html') ? project : location.hostname));
   if (github && /^https:\/\/github\.com\/[\w.-]+\/[\w.-]+$/.test(github)) {
-    for (const link of $$('[data-repo]')) { link.href = github; link.hidden = false; }
+    for (const link of $$('[data-repo]')) {
+      link.href = github + link.dataset.repo;
+      link.hidden = false;
+    }
   }
 
   const menu = $('#site-nav'), toggle = $('.mobile-toggle');
@@ -26,7 +29,7 @@
   document.addEventListener('keydown', e => {
     if (e.key === 'Escape' && menu.classList.contains('open')) { openMenu(false); toggle.focus(); }
   });
-  const links = $$('a', menu);
+  const links = $$('a[href^="#"]', menu);
   const sections = links.map(link => $(link.hash));
   let current = 0;
   function markSection() {

@@ -31,7 +31,7 @@
 
 在仓库根目录执行 `node scripts/build-pages.mjs`，可在临时目录生成待发布站点并检查资源、引用和大小。使用 Node.js 22 或更新的版本即可，不需要安装 npm 依赖。新增站点文件时同步更新构建脚本的文件清单。视频内容有变化时，记得核对首页标注时长、`docs/home.js` 中的章节时间和对应字幕。
 
-工作流使用 `GITHUB_REPOSITORY` 写入仓库地址，使用 Pages 返回的网址生成规范链接和分享图片地址。本地预览默认隐藏仓库入口。所有媒体通过相对路径加载。页面未指定安装包地址。
+工作流使用 `GITHUB_REPOSITORY` 写入仓库地址，使用 Pages 返回的网址生成规范链接和分享图片地址。右上角的「下载」打开该仓库的 `/releases/latest`，发布新正式版后无需更新网页。GitHub 图标打开仓库首页，Star 跳到仓库顶部，Fork 打开创建页面。本地预览默认隐藏这些入口。所有媒体通过相对路径加载。
 
 完整项目中的 `scripts/encode-pages-videos.sh` 用于从制作母版重新转码，依赖 FFmpeg、ffprobe 和 Python 3。运行 `bash scripts/encode-pages-videos.sh --check` 可仅校验现有 MP4。独立发布不需要转码脚本和母版。
 
